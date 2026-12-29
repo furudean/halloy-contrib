@@ -1296,6 +1296,32 @@ impl Buffer {
         }
     }
 
+    pub fn restore_reply_preview(
+        &mut self,
+        kind: &history::Kind,
+        models: &model::Manager,
+    ) {
+        match self {
+            Buffer::Empty
+            | Buffer::FileTransfers(_)
+            | Buffer::Logs(_)
+            | Buffer::Highlights(_)
+            | Buffer::ChannelDiscovery(_)
+            | Buffer::Search(_)
+            | Buffer::ChannelMonitor(_)
+            | Buffer::ConfigEditor(_) => (),
+            Buffer::Server(state) => {
+                state.input_view.restore_reply_preview(kind, models);
+            }
+            Buffer::Channel(state) => {
+                state.input_view.restore_reply_preview(kind, models);
+            }
+            Buffer::Query(state) => {
+                state.input_view.restore_reply_preview(kind, models);
+            }
+        }
+    }
+
     pub fn set_reply_preview(&mut self, reply_preview: message::ReplyPreview) {
         match self {
             Buffer::Empty

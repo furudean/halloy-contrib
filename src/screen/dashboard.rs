@@ -1646,9 +1646,30 @@ impl Dashboard {
                 return (Task::batch(tasks), None);
             }
             Message::Model(message) => {
+                let updated_kind = match &message {
+                    model::Message::Update(kind, _) => Some(kind.clone()),
+                    model::Message::Remove(_)
+                    | model::Message::GoToMessage(_) => None,
+                };
+
                 let event = self
                     .models
                     .update(message, &config.buffer.server_messages.condense);
+
+                if let Some(kind) = updated_kind {
+                    for (_, _, state) in self.panes.iter_mut() {
+                        if state
+                            .buffer
+                            .data()
+                            .and_then(history::Kind::from_buffer)
+                            .is_some_and(|pane_kind| pane_kind == kind)
+                        {
+                            state
+                                .buffer
+                                .restore_reply_preview(&kind, &self.models);
+                        }
+                    }
+                }
 
                 match event {
                     Some(model::Event::Opened(kind)) => {

@@ -834,6 +834,24 @@ impl State {
         self.reply_preview = Some(reply_preview);
     }
 
+    pub fn restore_reply_preview(
+        &mut self,
+        kind: &history::Kind,
+        models: &model::Manager,
+    ) {
+        if self.reply_preview.is_some() {
+            return;
+        }
+
+        if let Some(draft_reply) = &self.draft_reply {
+            self.reply_preview = models.generate_reply_preview(
+                kind,
+                &draft_reply.id,
+                &draft_reply.time,
+            );
+        }
+    }
+
     pub fn update(
         &mut self,
         message: Message,

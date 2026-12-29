@@ -28,6 +28,7 @@ Fixed:
 - Chat history requests refused by the server no longer stay pending
 - When `mark_as_read.on_message` is `"focused-buffer"` or `"open-buffers"` messages will only be marked as read when Halloy is focused/active
 - When reloading the configuration file, a changed `nickname` will trigger a nickname change in the corresponding active connection
+- Reply preview is restored when returning to a buffer with a draft reply
 
 Changed:
 
